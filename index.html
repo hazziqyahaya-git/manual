@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Manual Pengurusan 2027</title>
+<meta name="claude:search" content="Manual Pengurusan 2027 SMK Seri Pagi, sistem tugas guru. Guru mencari nama untuk melihat ringkasan tugas, mengisi borang maklumat guru dan memuat turun PDF. Ada tab Pentadbiran, Kurikulum, HEM dan Kokurikulum serta pelan blok sekolah 3D. Warna merah hati, kuning dan putih.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Semak tugas guru 2027, pelan blok sekolah 3D dan borang maklumat guru SMK Seri Pagi.">
+<meta property="og:title" content="Manual Pengurusan 2027, SMK Seri Pagi"><meta property="og:description" content="Cari nama, lihat tugas, muat turun borang maklumat guru."><meta property="og:image" content="og.png">
+<link rel="icon" href="lencana.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&family=Archivo+Narrow:wght@700&display=swap">
+<style>
+:root{--hati:#8c181c;--tua:#5f0d12;--kuning:#ffe600;--krim:#fbf6e6;--ink:#231416;--redup:#6d5a58;--garis:#e4d9c6;--biru:#232c4f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 Archivo,"Segoe UI",Arial,sans-serif;color-scheme:light;overflow-x:clip}
+h1,h2,h3{font-stretch:78%;font-weight:800;line-height:1.08;margin:0;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.lebar{max-width:1280px;margin:auto;padding-inline:max(16px,3vw)}
+:focus-visible{outline:3px solid var(--biru);outline-offset:2px}
+.btn{min-height:44px;padding:8px 18px;border:1px solid var(--garis);border-radius:8px;background:#fff;font-weight:600}
+.btn:hover{border-color:var(--hati)}.btn.u{background:var(--hati);border-color:var(--hati);color:#fff}.btn.u:hover{background:var(--tua)}
+.btn[aria-pressed=true]{background:var(--biru);border-color:var(--biru);color:#fff}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--garis)}
+header .lebar{display:flex;align-items:center;gap:22px;height:68px}
+.jenama{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font-weight:800;font-stretch:80%;line-height:1.1;flex:none}
+.jenama img{height:46px}.jenama small{display:block;font-weight:500;font-stretch:100%;font-size:13px;color:var(--redup)}
+nav{display:flex;gap:2px;overflow-x:auto;margin-left:auto;scrollbar-width:none;height:100%}
+nav a{flex:none;display:flex;align-items:center;padding:0 13px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;box-shadow:inset 0 0 0 var(--hati)}
+nav a:hover{color:var(--hati)}nav a[aria-current]{color:var(--hati);box-shadow:inset 0 -4px 0 var(--hati)}
+nav a.tu{background:var(--hati);color:#fff;align-self:center;height:44px;border-radius:8px;margin-left:8px;box-shadow:none}
+@media(max-width:1020px){header .lebar{flex-wrap:wrap;height:auto;gap:0;padding-top:8px}nav{width:100%;margin:0 -4px;height:52px}nav a.tu{order:-1;margin:0 6px 0 0}html{scroll-padding-top:130px}}
+</style>
+<header><div class="lebar"><a class="jenama" href="#utama"><img src="lencana.png" alt="Lencana SMK Seri Pagi"><span>Manual Pengurusan 2027<small>SMK Seri Pagi</small></span></a>
+<nav id="nav" aria-label="Menu utama"><a href="#utama">Utama</a><a href="#pentadbiran">Pentadbiran</a><a href="#kurikulum">Kurikulum</a><a href="#hem">HEM</a><a href="#kokurikulum">Kokurikulum</a><a href="#pelan">Pelan sekolah</a><a class="tu" href="#tugas">Tugas saya</a></nav></div></header>
+<main>
+<style>
+.hero{background:linear-gradient(118deg,#a12025,var(--hati) 45%,var(--tua));color:#fff}
+.hero .lebar{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:12px;align-items:center;min-height:min(620px,calc(100vh - 68px))}
+.hero .kata{padding-block:32px}
+.hero h1{font-size:clamp(34px,4.4vw,54px)}.hero p{font-size:17px;max-width:42ch;margin:14px 0 22px;color:#fbe9df}
+.pentas{position:relative;height:100%;min-height:420px}
+#model{position:absolute;inset:0;touch-action:none}#model canvas{display:block;touch-action:none}
+.tiada3d::after{content:"Peranti ini tidak menyokong paparan 3D. Senarai bilik masih boleh dibuka dalam tab Pelan sekolah.";display:grid;place-items:center;height:100%;padding:24px;text-align:center;color:#fff}
+.cari{position:relative;color:var(--ink);max-width:560px}
+.cari input{width:100%;height:56px;padding:0 18px;border:0;border-radius:10px;font-size:18px;background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.cari ul{position:absolute;z-index:15;left:0;right:0;top:60px;margin:0;padding:6px;list-style:none;background:#fff;border:1px solid var(--garis);border-radius:10px;box-shadow:0 14px 34px rgba(50,10,10,.28);max-height:330px;overflow:auto}
+.cari li{padding:10px 12px;border-radius:6px;cursor:pointer;display:flex;justify-content:space-between;gap:12px}.cari li small{color:var(--redup);flex:none}
+.cari li[aria-selected=true],.cari li:hover{background:var(--krim)}.cari li.kosong{cursor:default;color:var(--redup)}
+.bid{background:var(--krim)}.bid .lebar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.bid a{display:block;padding:26px 22px 30px;color:inherit;text-decoration:none;border-left:1px solid var(--garis)}.bid a:last-child{border-right:1px solid var(--garis)}
+.bid a:hover{background:var(--kuning)}.bid h2{font-size:23px;margin-bottom:8px}.bid p{margin:0;font-size:15px}.bid p+p{color:var(--redup);margin-top:2px}.bid a:hover p+p{color:inherit}
+@media(max-width:860px){.hero .lebar{grid-template-columns:minmax(0,1fr);gap:0}.hero .kata{padding-block:26px 6px}.hero .pentas{min-height:0;height:78vw;max-height:440px}.bid .lebar{grid-template-columns:repeat(2,minmax(0,1fr))}.bid a{padding:18px 14px;border-top:1px solid var(--garis)}}
+</style>
+<section id="v-utama" hidden>
+<div class="hero"><div class="lebar"><div class="kata"><h1>Cari nama, lihat semua tugas 2027</h1><p>Senarai tugas diambil daripada Manual Pengurusan Sekolah. Isi maklumat diri dan muat turun borang PDF yang sudah siap disusun.</p><div class="cari" id="cari1"></div></div><div class="pentas" id="pentas1"><div id="model" aria-label="Model 3D bangunan sekolah. Seret untuk pusing."></div></div></div></div>
+<div class="bid"><div class="lebar" id="kadBidang"></div></div>
+</section>
+
+<style>
+.kepala{background:var(--hati);color:#fff}.kepala .lebar{padding-block:26px;display:flex;flex-wrap:wrap;gap:14px 32px;align-items:end;justify-content:space-between}
+.kepala h1{font-size:clamp(30px,4vw,44px)}.kepala p{margin:6px 0 0;color:#fbe9df}
+.kepala input{height:46px;width:min(360px,100%);border:0;border-radius:8px;padding:0 14px;background:#fff;color:var(--ink)}
+.dua{display:grid;grid-template-columns:300px minmax(0,1fr);gap:36px;padding-block:26px 60px}
+.dua aside{position:sticky;top:88px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;font-size:14.5px}
+.dua aside a{display:flex;gap:10px;padding:7px 10px;border-radius:6px;color:inherit;text-decoration:none;line-height:1.3}.dua aside a:hover{background:var(--krim)}.dua aside b{flex:none;width:44px;font-weight:600;color:var(--hati)}
+.unit{border-bottom:1px solid var(--garis)}
+.unit summary{display:flex;gap:16px;align-items:baseline;padding:16px 4px;cursor:pointer;list-style:none}.unit summary::-webkit-details-marker{display:none}
+.unit summary h2{font-size:20px;flex:1}.unit summary b{color:var(--hati);width:52px;flex:none;font-weight:700}.unit summary span{color:var(--redup);font-size:14px;flex:none}
+.unit summary::after{content:"+";font-size:24px;line-height:1;color:var(--hati);width:18px;text-align:center}.unit[open] summary::after{content:"–"}
+.unit .isi{padding:0 0 26px 72px}
+.unit h3{font-size:17px;margin:20px 0 6px;color:var(--hati)}
+.ahli{display:grid;grid-template-columns:minmax(120px,260px) minmax(0,1fr);margin:0}
+.ahli dt,.ahli dd{margin:0;padding:6px 0;border-top:1px solid #f0e8d9}.ahli dt{color:var(--redup);padding-right:14px;font-size:15px}
+.nama{border:0;background:none;padding:0;text-align:left;font-weight:600;text-decoration:underline;text-decoration-color:#d9b9b3;text-underline-offset:3px}.nama:hover{color:var(--hati)}
+.ahli small,.nota{color:var(--redup);font-size:14px}.kum{font-style:italic}
+.senarai{margin:0;padding-left:24px;max-width:76ch}.senarai li{padding:3px 0}.senarai ul{padding-left:20px;margin:2px 0}
+@media(max-width:900px){.dua{grid-template-columns:minmax(0,1fr)}.dua aside{display:none}.unit .isi{padding-left:4px}.unit summary{gap:8px}.unit summary h2{font-size:18px}.unit summary span{display:none}.ahli{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}}
+</style>
+<section id="v-bidang" hidden>
+<div class="kepala"><div class="lebar"><div><h1 id="bTajuk"></h1><p id="bKetua"></p></div><input id="bTapis" type="search" placeholder="Tapis jawatankuasa atau nama guru" aria-label="Tapis jawatankuasa atau nama guru"></div></div>
+<div class="lebar dua"><aside id="bIndeks" aria-label="Senarai jawatankuasa"></aside><div id="bSenarai"></div></div>
+</section>
+
+<style>
+.pelan{background:linear-gradient(118deg,#a5452a,#8a2f20 50%,#5f1a14);color:#fff}
+.pelan .lebar{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:20px;max-width:1500px;height:calc(100vh - 69px);min-height:560px;padding-block:18px}
+.pelan .pentas{min-height:0}
+.alat{position:absolute;left:0;top:0;right:0;z-index:3;display:flex;flex-wrap:wrap;gap:8px;pointer-events:none}.alat>*{pointer-events:auto}
+.seg{display:flex;border-radius:9px;overflow:hidden;background:rgba(40,5,5,.45)}.seg button{border:0;background:none;color:#fff;min-height:44px;padding:0 15px;font-weight:600}.seg button[aria-pressed=true]{background:var(--kuning);color:var(--ink)}
+.zum{position:absolute;right:0;bottom:0;z-index:3}
+.panel{overflow:auto;background:#fff;color:var(--ink);border-radius:12px;padding:20px}
+.panel h1{font-size:40px}.panel input{width:100%;height:46px;border:1px solid #b9a99f;border-radius:8px;padding:0 12px;margin-bottom:14px}
+.aras{display:grid;grid-template-columns:58px minmax(0,1fr);gap:4px 10px;padding:12px 0;border-top:1px solid var(--garis)}.aras>b{font-size:14px;padding-top:9px}
+.aras div{display:flex;flex-wrap:wrap;gap:6px}
+.bilik{border:0;border-radius:6px;padding:7px 10px;font-size:14px;font-weight:600;text-align:left;line-height:1.25;min-height:36px;color:#231214}.bilik.t3{color:#fff;background-color:#c9352c!important}.bilik[aria-pressed=true]{outline:3px solid var(--biru);outline-offset:1px}
+.butir{background:var(--krim);border-radius:10px;padding:14px 16px;margin:14px 0}.butir h2{font-size:22px}.butir p{margin:6px 0 0}
+.hasil{list-style:none;margin:0;padding:0}.hasil button{width:100%;text-align:left;border:0;border-top:1px solid var(--garis);background:none;padding:10px 2px;display:flex;justify-content:space-between;gap:10px}.hasil button:hover{color:var(--hati)}
+.blk{display:grid;gap:8px;margin-top:14px}.blk button{border:1px solid var(--garis);background:#fff;border-radius:10px;padding:12px 14px;text-align:left}.blk button:hover{background:var(--krim)}.blk b{font-size:18px;display:block}
+@media(max-width:960px){.pelan .lebar{grid-template-columns:minmax(0,1fr);height:auto}.pelan .pentas{height:62vh;min-height:380px}.panel{overflow:visible}}
+</style>
+<section id="v-pelan" class="pelan" hidden><div class="lebar"><div class="pentas" id="pentas2"><div class="alat"><div class="seg" id="segBlok" role="group" aria-label="Pilih blok"></div><div class="seg" id="segSesi" role="group" aria-label="Sesi"><button data-s="0" aria-pressed="true">Pagi</button><button data-s="1" aria-pressed="false">Petang</button></div></div><div class="seg zum"><button id="zIn" aria-label="Besarkan">+</button><button id="zOut" aria-label="Kecilkan">−</button><button id="zSet">Set semula</button></div></div><div class="panel" id="panel"></div></div></section>
+
+<style>
+#v-tugas .kepala .cari{flex:0 1 480px}#v-tugas .cari input{box-shadow:none;width:100%}
+.profil{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-block:24px 18px}.profil h2{font-size:clamp(26px,3vw,36px)}.profil p{margin:4px 0 0;color:var(--redup)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.ringkas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 30px;padding-bottom:20px}.ringkas h3{font-size:21px;padding:10px 0;border-bottom:3px solid var(--hati)}
+.ringkas article{padding:12px 0;border-bottom:1px solid var(--garis)}.ringkas article b{display:block;line-height:1.3}.ringkas article span{color:var(--redup);display:block;margin:2px 0}
+.ringkas article button{border:0;background:none;padding:6px 0;color:var(--hati);font-weight:600;font-size:14.5px;text-decoration:underline;text-underline-offset:3px}
+.kumpulan{background:var(--krim);padding-block:22px 30px}.kumpulan h3{font-size:21px}.kumpulan ul{columns:2;column-gap:40px;padding-left:18px;margin:10px 0 0}.kumpulan li{break-inside:avoid;padding:3px 0}
+.borang{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;padding-bottom:70px;align-items:start}
+fieldset{border:0;margin:0 0 26px;padding:0}legend{font-weight:800;font-stretch:80%;font-size:21px;padding:0;margin-bottom:12px}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}.g .f{grid-column:1/-1}
+label{font-size:14.5px;font-weight:600;display:block}label input,label select,label textarea{font-weight:400;font-size:16px;margin-top:4px}
+.borang input:not([type=checkbox],[type=range],[type=file]),.borang select,.borang textarea{display:block;width:100%;min-height:44px;border:1px solid #b9a99f;border-radius:7px;padding:8px 11px;background:#fff}
+.br{display:grid;gap:6px;margin-bottom:6px;align-items:center}.br.mp{grid-template-columns:minmax(0,5fr) minmax(0,4fr) 84px}.br.sk{grid-template-columns:minmax(0,1fr) 110px}.br.tg{grid-template-columns:26px minmax(0,3fr) minmax(0,2fr)}
+.br.h{font-size:14px;color:var(--redup);margin-bottom:2px}.br input[type=checkbox]{width:22px;height:22px;accent-color:var(--hati)}.br.tg.off input[type=text]{opacity:.45;text-decoration:line-through}
+.borang h4{margin:16px 0 8px;font-size:16px}.kecil{border:0;background:none;color:var(--hati);font-weight:600;padding:8px 0;min-height:40px;text-decoration:underline;text-underline-offset:3px}
+.gambar{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.gambar canvas{width:108px;height:142px;border:1px solid #b9a99f;border-radius:4px;background:var(--krim);touch-action:none;cursor:grab;flex:none}
+.gambar>div{flex:1 1 200px}.gambar input[type=range]{width:100%;accent-color:var(--hati);height:32px}
+.lihat{position:sticky;top:84px}.lihat .kertas{background:#5a4a48;padding:16px;border-radius:10px;max-height:calc(100vh - 210px);overflow:auto;display:grid;gap:16px}
+.lihat svg{display:block;width:100%;background:#fff;font-family:Borang,Carlito,Calibri,Arial,sans-serif;font-kerning:none;white-space:pre}
+.tindak{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-bottom:12px}.tindak .btn.u{font-size:17px;padding-inline:24px}
+.status{font-size:14.5px;color:var(--redup);margin:0 0 10px;min-height:22px}.ingat{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px;background:var(--krim);padding:12px 14px;border-radius:8px;margin-bottom:22px}.ingat input{width:22px;height:22px;flex:none;accent-color:var(--hati)}
+.kosongBesar{padding-block:50px 80px;max-width:640px}.kosongBesar h2{font-size:30px}
+footer{background:var(--tua);color:#fbe9df;font-size:14.5px}footer .lebar{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;padding-block:20px}footer img{height:54px}
+.bawah{display:none}.lihat{scroll-margin-top:130px}
+@media(max-width:1000px){.bawah{display:flex;gap:8px;position:sticky;bottom:0;z-index:9;order:3;background:#fff;border-top:1px solid var(--garis);padding:10px 0 12px}.bawah .btn{flex:1}.borang{grid-template-columns:minmax(0,1fr)}.lihat{position:static}.lihat .kertas{max-height:none}.ringkas{grid-template-columns:minmax(0,1fr)}.ringkas h3{margin-top:14px}}
+@media(max-width:600px){.g,.kumpulan ul{grid-template-columns:minmax(0,1fr);columns:1}.br.mp{grid-template-columns:minmax(0,5fr) minmax(0,4fr) 58px}.br.tg{grid-template-columns:26px minmax(0,1fr)}.br.tg input:nth-child(3){grid-column:2}.br.tg.h span:nth-child(3){display:none}.lihat .kertas{padding:8px}}
+</style>
+<section id="v-tugas" hidden>
+<div class="kepala"><div class="lebar"><div><h1>Tugas saya</h1><p>Cari nama, semak ringkasan tugas, isi borang, muat turun PDF.</p></div><div class="cari" id="cari2"></div></div></div>
+<div id="tKosong" class="lebar kosongBesar"><h2>Taip nama cikgu di kotak carian</h2><p>Contoh: taip dua atau tiga huruf pertama nama, kemudian pilih daripada senarai. Tugas cikgu dalam Pentadbiran, Kurikulum, HEM dan Kokurikulum terus dipaparkan.</p></div>
+<div id="tIsi" hidden></div>
+</section>
+</main>
+<footer><div class="lebar"><img src="logo-sp.png" alt="Logo Beyond SP"><div>Manual Pengurusan 2027<br>SMK Seri Pagi, 70450 Seremban, Negeri Sembilan<br>Dibangunkan oleh Muhammad Hazziq bin Yahaya, Guru Data</div></div></footer>
+<script src="lib/three.min.js"></script><script src="lib/OrbitControls.js"></script><script src="lib/jspdf.umd.min.js"></script>
+<script src="aset.js"></script><script src="data.js"></script><script src="sekolah3d.js"></script><script src="borang.js"></script><script src="app.js"></script>
+</body></html>
