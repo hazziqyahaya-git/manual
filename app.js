@@ -28,8 +28,8 @@ const baris=(u,m)=>{let[r,,n,s]=m,t=u.tajuk;const j=n?`${r} (${n})`:r;let x;
   if(['1.25','4.6'].includes(u.id))return[s||t,j];if(u.id=='3.2'&&s)return['Lembaga Pemimpin Pelajar (LPP)',j];if(['2.5.3','3.6.3'].includes(u.id)&&s)return[s,j];
   if(u.id=='2.3'&&s&&!/Logistik|PAJSK/.test(s))return[`${t}: ${s}`,j];if(u.id=='4.2')return[r.startsWith('Penyelaras')?r:'Penyelaras '+r,n?`Penyelaras (${n})`:'Penyelaras'];
   return[t,j]};
-const tugasGuru=p=>{const o=[];for(const u of U)for(const m of u.ahli)if(m[1]==p){const[t,j]=baris(u,m),k=u.bidang=='HEM'?'B':u.bidang=='KOKO'?'C':'A',a=o.find(x=>x.k==k&&x.t==t);a?(a.j.includes(j)||a.j.push(j)):o.push({k,t,j:[j],u})}return o};
-const tugasKump=p=>{const o=[];for(const u of U){if(u.ahli.some(m=>m[1]==p))continue;for(const m of u.ahli)if(m[1][0]=='*'&&dalamKump(m[1].slice(1)).includes(p)){o.push({k:u.bidang=='HEM'?'B':u.bidang=='KOKO'?'C':'A',t:u.tajuk,j:m[0],g:m[1].slice(1)});break}}return o};
+const tugasGuru=p=>{const o=[];for(const u of U)for(const m of u.ahli)if(m[1]==p){const[t,j]=baris(u,m),k=u.bidang=='HEM'?'B':u.bidang=='KOKO'?'C':'A',a=o.find(x=>x.k==k&&x.t==t);a?(a.j.includes(j)||a.j.push(j),a.m.push([u.id,u.ahli.indexOf(m)])):o.push({k,t,j:[j],u,m:[[u.id,u.ahli.indexOf(m)]]})}return o};
+const tugasKump=p=>{const o=[];for(const u of U){if(u.ahli.some(m=>m[1]==p))continue;for(const m of u.ahli)if(m[1][0]=='*'&&dalamKump(m[1].slice(1)).includes(p)){o.push({k:u.bidang=='HEM'?'B':u.bidang=='KOKO'?'C':'A',t:u.tajuk,j:m[0],g:m[1].slice(1),m:[[u.id,u.ahli.indexOf(m)]]});break}}return o};
 const NK={A:'Pentadbiran dan Kurikulum',B:'Hal Ehwal Murid',C:'Kokurikulum'};
 
 /* ---------- carian nama ---------- */
@@ -48,10 +48,21 @@ buatCari($('#cari1'),'Taip nama cikgu');buatCari($('#cari2'),'Taip nama cikgu');
 /* ---------- tab bidang ---------- */
 const orang=n=>n=='?'?'<span class="nota">Belum dilantik</span>':n[0]=='*'?`<span class="kum">${e(n.slice(1))}</span>`:SEMUA.includes(n)?`<button class="nama" data-guru="${e(n)}">${e(n)}</button>`:e(n);
 const senaraiTugas=ts=>{let h='<ol class="senarai">',b=0,d=0;for(const[l,t]of ts){if(l<=1){if(d)h+='</ul>';d=0;if(b)h+='</li>';h+=l?`<li>${e(t)}`:`</ol><h3>${e(t)}</h3><ol class="senarai">`;b=l}else{if(!d)h+='<ul>';d=1;h+=`<li${l>2?' style="margin-left:18px"':''}>${e(t)}</li>`}}return h+(d?'</ul>':'')+(b?'</li>':'')+'</ol>'};
-const ahliHTML=u=>{let s=null,p='',h='';for(const m of u.ahli){if(m[3]!=s){h+=(s!==null?'</dl>':'')+(m[3]?`<h3>${e(m[3])}</h3>`:'')+'<dl class="ahli">';s=m[3];p=''}h+=`<dt>${m[0]==p?'':e(m[0])}</dt><dd>${orang(m[1])}${m[2]?` <small>${e(m[2])}</small>`:''}</dd>`;p=m[0]}return h+(s!==null?'</dl>':'')};
+const ahliHTML=u=>{let s=null,p='',h='';for(const m of u.ahli){if(m[3]!=s){h+=(s!==null?'</dl>':'')+(m[3]?`<h3>${e(m[3])}</h3>`:'')+'<dl class="ahli">';s=m[3];p=''}const pt=`data-pt="${u.id}:${u.ahli.indexOf(m)}"`;h+=`<dt>${m[0]==p?'':`<button class="jaw" ${pt}>${e(m[0])}</button>`}</dt><dd><span>${orang(m[1])}${m[2]?` <small>${e(m[2])}</small>`:''}</span><button class="lt" ${pt} aria-label="Lihat tugas ${e(m[0])}">Lihat tugas</button></dd>`;p=m[0]}return h+(s!==null?'</dl>':'')};
 const unitHTML=(u,b)=>`<details class="unit" id="u-${u.id.replaceAll('.','-')}"${b?' open':''}><summary><b>${u.id}</b><h2>${e(u.tajuk)}</h2><span>${uniq(u.ahli.filter(m=>m[1][0]!='*'&&m[1]!='?').map(m=>m[1])).length} orang</span></summary><div class="isi">${ahliHTML(u)}${u.tugas.map(([h,t])=>`<h3>${h?'Tugas: '+e(h):'Senarai tugas'}</h3>${senaraiTugas(t)}`).join('')}${tugasInduk(u)}</div></details>`;
-/* unit kecil tanpa senarai tugas sendiri: rujuk senarai unit terakhir dalam kumpulan yang sama */
-const tugasInduk=u=>{if(u.tugas.length)return'';const i=U.indexOf(u),g=u.id.split('.').slice(0,2).join('.');const n=U.slice(i+1).find(x=>x.bidang==u.bidang&&x.tugas.length&&x.id.startsWith(g+'.'));return n&&u.id!=g?`<p class="nota">Senarai tugas dikongsi: lihat ${e(n.id)} ${e(n.tajuk)}.</p>`:''};
+const ptAttr=m=>`data-pt="${m.map(x=>x.join(':')).join(',')}"`;
+const tugasInduk=u=>u.tugas.length?'':'<p class="nota">Tekan jawatan atau "Lihat tugas" untuk perincian tugas.</p>';
+/* tetingkap perincian tugas */
+const dlg=$('#dlg');
+const bukaPerincian=s=>{const L=s.split(',').map(x=>{const[i,k]=x.split(':'),u=unit(i);return{u,m:u.ahli[+k]}}),{u,m}=L[0],seg=[],penuh=[],kunci=new Set;
+  for(const x of L){const p=PERINCIAN(x.u,x.m);for(const g of p.utama){const k=g.u+g.h+g.i.length+g.i[0]?.[1];if(!kunci.has(k)){kunci.add(k);seg.push(g)}}if(!penuh.length)penuh.push(...p.penuh)}
+  const jw=uniq(L.map(x=>x.m[2]?`${x.m[0]} (${x.m[2]})`:x.m[0])),org=uniq(L.map(x=>x.m[1])),anak=U.filter(x=>x.id.startsWith(u.id+'.')&&x.tugas.length),sub=uniq(L.map(x=>x.m[3]).filter(Boolean));
+  const bh=g=>`${g.n?`<p class="nota rujuk">${e(g.n)}</p>`:''}${g.h&&g.h!='Guru Tingkatan'?`<h3>${e(g.h)}</h3>`:''}${senaraiTugas(g.i)}`;
+  $('#dTajuk').textContent=jw.join(' / ');$('#dUnit').textContent=`${u.id} ${u.tajuk}${sub.length?', '+sub.join(', '):''}`;
+  $('#dOrang').innerHTML=org.map(n=>n[0]=='*'?e(n.slice(1)):n=='?'?'Belum dilantik':e(n)).join(', ');
+  $('#dIsi').innerHTML=(seg.map(bh).join('')||`<p>Manual Pengurusan 2027 tidak menyenaraikan tugas khusus untuk jawatan ini. Rujuk ${e(Object.values(BID).find(b=>b[0]==u.bidang)[3])} untuk perinciannya.</p>${anak.length?`<h3>Senarai tugas dalam unit di bawahnya</h3>${anak.map(x=>`<p><button class="nama" data-buka="${x.id}">${x.id} ${e(x.tajuk)}</button></p>`).join('')}`:''}`)+(penuh.length?`<details class="penuh"><summary>Senarai tugas penuh unit ini</summary>${penuh.map(bh).join('')}</details>`:'');
+  $('#dBuka').dataset.buka=u.id;dlg.showModal();$('#dIsi').scrollTop=0};
+dlg.addEventListener('click',v=>{const b=v.target.closest('[data-buka]');if(v.target==dlg||v.target.closest('#dTutup'))dlg.close();else if(b){dlg.close();const x=unit(b.dataset.buka),h=Object.keys(BID).find(h=>BID[h][0]==x.bidang);if(location.hash=='#'+h){$('#bTapis').value='';papar();bukaUnit(x.id)}else{pergi=x.id;location.hash=h}}});
 let bid='';
 const papar=()=>{const[k]=BID[bid],q=$('#bTapis').value.trim(),us=U.filter(u=>u.bidang==k&&(!q||cocok(q,u.id+' '+u.tajuk)||u.ahli.some(m=>cocok(q,m[1]))));
   $('#bSenarai').innerHTML=us.map((u,i)=>unitHTML(u,!q&&!i||us.length<3)).join('')||'<p>Tiada padanan. Cuba kata kunci lain.</p>';
@@ -98,7 +109,7 @@ const bukaGuru=(n,hash=1)=>{guru=n;ingat=false;kotak.forEach(i=>i.value=n);const
 const lukisGuru=()=>{$('#tKosong').hidden=true;const T=$('#tIsi');T.hidden=false;const ts=tugasGuru(guru),kl=Object.keys(DATA.kelas).filter(k=>DATA.kelas[k]==guru),kd=kl.map(k=>{const x=semuaBilik.find(x=>x.r[1]==k||x.r[4]==k);return`Guru tingkatan ${k}`+(x?`, Blok ${x.b} ${namaAras(x.a)}${x.r[0]?' ('+x.r[0]+')':''}`:'')});
   T.innerHTML=`<div class="lebar profil"><div><h2>${e(guru)}</h2><p>${ts.length} tugas${kd.length?'. '+e(kd.join('; ')):''}</p></div><div class="tabs" role="group" aria-label="Paparan"><button class="btn" data-mod="ringkas" aria-pressed="${mod=='ringkas'}">Ringkasan tugas</button><button class="btn" data-mod="borang" aria-pressed="${mod=='borang'}">Isi borang dan muat turun</button></div></div><div id="mIsi"></div>`;
   mod=='ringkas'?ringkasan(ts):borang()};
-const ringkasan=ts=>{const g=tugasKump(guru);$('#mIsi').innerHTML=`<div class="lebar ringkas">${Object.keys(NK).map(k=>{const l=ts.filter(t=>t.k==k);return`<div><h3>${NK[k]}</h3>${l.map(t=>`<article><b>${e(t.t)}</b><span>${e(t.j.join(' / '))}</span><button data-unit="${t.u.id}">Lihat senarai tugas ${t.u.id}</button></article>`).join('')||'<p class="nota">Tiada tugas dinamakan dalam manual.</p>'}</div>`}).join('')}</div>${g.length?`<div class="kumpulan"><div class="lebar"><h3>Terlibat melalui kumpulan</h3><p class="nota">Nama cikgu tidak disebut, tetapi kumpulan cikgu disenaraikan. Tugas ini tidak dimasukkan ke dalam borang secara automatik. Tugas untuk "Semua Guru" tidak disenaraikan di sini.</p><ul>${g.map(x=>`<li>${e(x.t)} <span class="nota">(${e(x.j)}, ${e(x.g)})</span></li>`).join('')}</ul></div></div>`:''}`};
+const ringkasan=ts=>{const g=tugasKump(guru);$('#mIsi').innerHTML=`<div class="lebar ringkas">${Object.keys(NK).map(k=>{const l=ts.filter(t=>t.k==k);return`<div><h3>${NK[k]}</h3>${l.map(t=>`<article><b>${e(t.t)}</b><span>${e(t.j.join(' / '))}</span><button ${ptAttr(t.m)}>Lihat perincian tugas</button></article>`).join('')||'<p class="nota">Tiada tugas dinamakan dalam manual.</p>'}</div>`}).join('')}</div>${g.length?`<div class="kumpulan"><div class="lebar"><h3>Terlibat melalui kumpulan</h3><p class="nota">Nama cikgu tidak disebut, tetapi kumpulan cikgu disenaraikan. Tugas ini tidak dimasukkan ke dalam borang secara automatik. Tugas untuk "Semua Guru" tidak disenaraikan di sini.</p><ul>${g.map(x=>`<li><button class="nama" ${ptAttr(x.m)}>${e(x.t)}</button> <span class="nota">(${e(x.j)}, ${e(x.g)})</span></li>`).join('')}</ul></div></div>`:''}`};
 const inp=(k,l,o={})=>`<label${o.f?' class="f"':''}>${l}<input id="f-${k}" data-f="${k}" value="${e(D[k])}" ${o.list?`list="l-${o.list}"`:''} ${o.x||''} autocomplete="off"></label>`;
 const tgHTML=k=>`<h4>${k}. ${NK[k]}</h4><div class="br tg h"><span></span><span>Tugas</span><span>Jawatan</span></div>${D.tugas[k].map((t,i)=>`<div class="br tg${t.on?'':' off'}"><input type="checkbox" id="c-${k}${i}" data-tk="${k}" data-i="${i}" data-c="on" ${t.on?'checked':''} aria-label="Masukkan tugas ini"><input type="text" id="t-${k}${i}" data-tk="${k}" data-i="${i}" data-c="t" value="${e(t.t)}" aria-label="Tugas"><input type="text" id="j-${k}${i}" data-tk="${k}" data-i="${i}" data-c="j" value="${e(t.j)}" aria-label="Jawatan"></div>`).join('')}<button type="button" class="kecil" data-tambah="${k}">Tambah tugas</button>`;
 const mpHTML=()=>D.mp.map((r,i)=>`<div class="br mp">${r.map((v,c)=>`<input type="text" id="mp${i}${c}" data-mp="${i}" data-c="${c}" value="${e(v)}" ${c==1?'list="l-kelas"':''} aria-label="${['Mata pelajaran','Tingkatan','Jumlah masa'][c]} ${i+1}">`).join('')}</div>`).join('');
@@ -128,7 +139,7 @@ T.addEventListener('input',v=>{const x=v.target,s=x.dataset;if(s.f){D[s.f]=x.val
   else if(x.id=='ingat')ingat=x.checked;else if(x.id=='zumG'){z=+x.value;potong();return}else return;ubah()});
 T.addEventListener('submit',v=>v.preventDefault());
 T.addEventListener('click',async v=>{const x=v.target.closest('button');if(!x)return;const s=x.dataset;
-  if(s.mod){mod=s.mod;lukisGuru()}else if(s.unit){const u=unit(s.unit);pergi=s.unit;location.hash=Object.keys(BID).find(h=>BID[h][0]==u.bidang)}
+  if(s.mod){mod=s.mod;lukisGuru()}
   else if(s.tambah){D.tugas[s.tambah].push({t:'',j:'',on:1,s:1});$('#tgK').innerHTML='ABC'.split('').map(tgHTML).join('');$(`#t-${s.tambah}${D.tugas[s.tambah].length-1}`).focus()}
   else if(s.baris){D[s.baris].push(s.baris=='mp'?['','','']:['','']);$('#mpK').innerHTML=mpHTML();$('#skK').innerHTML=skHTML()}
   else if(x.id=='pilihG')$('#fail').click();else if(x.id=='buangG'){D.gambar='';img=null;lukisG();$('#buangG').hidden=$('#zumG').hidden=true;ubah()}
@@ -152,7 +163,7 @@ T.addEventListener('pointerup',()=>{if(tr){tr=null;potong()}});
 
 /* ---------- navigasi ---------- */
 let pergi='';
-document.addEventListener('click',v=>{const g=v.target.closest('[data-guru]'),u=v.target.closest('[data-u]');if(g){mod='ringkas';bukaGuru(g.dataset.guru)}if(u){v.preventDefault();bukaUnit(u.dataset.u)}});
+document.addEventListener('click',v=>{const pt=v.target.closest('[data-pt]');if(pt)return bukaPerincian(pt.dataset.pt);const g=v.target.closest('[data-guru]'),u=v.target.closest('[data-u]');if(g){mod='ringkas';bukaGuru(g.dataset.guru)}if(u){v.preventDefault();bukaUnit(u.dataset.u)}});
 const laluan=()=>{const h=location.hash.slice(1)||'utama',p=BID[h]?'bidang':['utama','pelan','tugas'].includes(h)?h:'utama';
   for(const s of['utama','bidang','pelan','tugas'])$('#v-'+s).hidden=s!=p;
   $$('#nav a').forEach(a=>{const y=a.hash=='#'+(BID[h]?h:p);y?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(y&&a.parentElement.scrollWidth>a.parentElement.clientWidth)a.parentElement.scrollLeft=a.hash=='#utama'?0:a.offsetLeft-a.parentElement.offsetLeft-120});

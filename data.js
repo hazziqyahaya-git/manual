@@ -3356,14 +3356,14 @@ unit:[
    balik:true = bilik pertama di hujung kanan (dilihat dari papan nama); senarai aras = aras itu sahaja */
 window.PELAN={
 A:{pusat:[-13.7,3],panjang:14.8,arah:"v",aras:{
- "3":[["A1","3 LAVENDER","t3",1],["A2","5 AKAUN","t5",1],["A3","5 EKONOMI","t5",1],["A4","5 RGD","t5",1],["A5","5 PERNIAGAAN 1","t5",1],["A6","5 PERNIAGAAN 2","t5",1]],
- "2":[["","BILIK WUDHU","k",1],["A7","5 SRT","t5",1],["A8","5 TASAWWUR","t5",1],["A9","5 PSV 1","t5",1],["A10","5 PSV 2","t5",1],["A11","5 PSV 3","t5",1]],
+ "3":[["A1","5 SRT","t5",1],["A2","5 AKAUN","t5",1],["A3","5 EKONOMI","t5",1],["A4","5 RGD","t5",1],["A5","5 PERNIAGAAN 1","t5",1],["A6","5 PERNIAGAAN 2","t5",1]],
+ "2":[["","BILIK WUDHU","k",1],["A7","5 SAINS","t5",1],["A8","5 TASAWWUR","t5",1],["A9","5 PSV 1","t5",1],["A10","5 PSV 2","t5",1],["A11","5 PSV 3","t5",1]],
  "1":[["","BILIK SOLAT GURU","k",1.5],["","BILIK GURU","p",3,"","Bilik Guru"],["","TANDAS GURU","k",1.5]],
  "B":[["","BILIK PENGETUA","p",1],["","PEJABAT","p",1],["","MUSOLAH PEJABAT","k",1],["","BALAI MUAFAKAT","p",2,"","Balai Muafakat"],["","BILIK GKMP","p",1]]}},
 B:{pusat:[-2.8,3],panjang:14.8,arah:"v",aras:{
  "3":[["","BILIK APD","m",1,"","Bilik APD"],["","PUSAT SUMBER SEKOLAH","k",4,"","Pusat Sumber Sekolah"]],
  "2":[["B1","3 JASMINE","t3",1,"2 JASMINE"],["B2","3 LILY","t3",1,"2 LILY"],["B3","3 CARNATION","t3",1,"2 CARNATION"],["B4","3 DAISY","t3",1,"2 ORCHID"],["B5","3 ROSE","t3",1,"2 ROSE"]],
- "1":[["B6","3 IXORA","t3",1,"2 IXORA"],["","5 SAINS","t5",1,"2 DAISY"],["","GALERI SEJARAH","k",1,"","Galeri Sejarah"],["B7","3 RAFFLESIA","t3",1,"2 RAFFLESIA"]],
+ "1":[["B6","3 IXORA","t3",1,"2 IXORA"],["","3 LAVENDER","t3",1,"2 DAISY"],["","GALERI SEJARAH","k",1,"","Galeri Sejarah"],["B7","3 RAFFLESIA","t3",1,"2 RAFFLESIA"]],
  "B":[["","BILIK GERAKAN DISIPLIN","p",1,"","Bilik Disiplin"],["","BILIK RAWATAN KESIHATAN","k",1,"","Bilik Kesihatan"],["","KOPERASI","k",1,"","Koperasi"],["","STOR KOPERASI","s",1],["","STOR PEJABAT","s",1]]}},
 C:{pusat:[8.8,9.6],panjang:16.4,arah:"h",balik:true,aras:{
  "3":[["C1","1 LAVENDER","t1",1],["C2","1 BOUGAINVILLEA","t1",1],["C3","1 HIBISCUS","t1",1],["C4","2 BOUGAINVILLEA","t2",1],["C5","2 HIBISCUS","t2",1],["C6","3 BOUGAINVILLEA","t3",1],["C7","3 HIBISCUS","t3",1]],

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Manual Pengurusan 2027</title>
-<meta name="claude:search" content="Manual Pengurusan 2027 SMK Seri Pagi, sistem tugas guru. Guru mencari nama untuk melihat ringkasan tugas, mengisi borang maklumat guru dan memuat turun PDF. Ada tab Pentadbiran, Kurikulum, HEM dan Kokurikulum serta pelan blok sekolah 3D. Warna merah hati, kuning dan putih.">
+<meta name="claude:search" content="Manual Pengurusan 2027 SMK Seri Pagi, sistem tugas guru. Guru mencari nama untuk melihat ringkasan tugas, mengisi borang maklumat guru dan memuat turun PDF. Tekan jawatan untuk lihat perincian tugas. Ada tab Pentadbiran, Kurikulum, HEM dan Kokurikulum serta pelan blok sekolah 3D. Warna merah hati, kuning dan putih.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Semak tugas guru 2027, pelan blok sekolah 3D dan borang maklumat guru SMK Seri Pagi.">
 <meta property="og:title" content="Manual Pengurusan 2027, SMK Seri Pagi"><meta property="og:description" content="Cari nama, lihat tugas, muat turun borang maklumat guru."><meta property="og:image" content="og.png">
@@ -144,7 +144,21 @@ footer{background:var(--tua);color:#fbe9df;font-size:14.5px}footer .lebar{displa
 <div id="tIsi" hidden></div>
 </section>
 </main>
+<style>
+.ahli dt{padding-top:11px}.ahli dt .jaw{border:0;background:none;padding:0;text-align:left;color:inherit;line-height:1.35}.ahli dt .jaw:hover{color:var(--hati);text-decoration:underline}
+.ahli dd{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.lt{flex:none;border:1px solid var(--garis);border-radius:7px;background:#fff;color:var(--hati);font-weight:600;font-size:14px;min-height:34px;padding:4px 11px}.lt:hover{background:var(--hati);border-color:var(--hati);color:#fff}
+#dlg{width:min(720px,calc(100vw - 24px));max-height:min(86vh,860px);border:0;border-radius:14px;padding:0;color:var(--ink);background:#fff;box-shadow:0 24px 70px rgba(40,5,5,.45)}
+#dlg[open]{display:flex;flex-direction:column}#dlg::backdrop{background:rgba(40,8,8,.6)}
+#dlg .atas{flex:none;background:var(--hati);color:#fff;padding:18px 22px;display:flex;gap:16px;justify-content:space-between;align-items:start}#dlg .atas p{margin:6px 0 0;font-size:15px;color:#fbe9df}#dlg .atas h2{font-size:26px}#dlg #dOrang{font-weight:600;color:var(--kuning)}
+#dTutup{flex:none;width:44px;height:44px;border:0;border-radius:8px;background:rgba(0,0,0,.25);color:#fff;font-size:24px;line-height:1}
+#dIsi{overflow:auto;padding:16px 22px 20px;flex:1}#dIsi h3{font-size:18px;color:var(--hati);margin:16px 0 6px}#dIsi h3:first-child{margin-top:0}#dIsi .rujuk{background:var(--krim);border-radius:8px;padding:10px 12px;margin:0 0 12px}
+.penuh{margin-top:20px;border-top:1px solid var(--garis);padding-top:12px}.penuh summary{cursor:pointer;font-weight:600;color:var(--hati);padding:6px 0}
+#dlg .bawahD{flex:none;padding:12px 22px;border-top:1px solid var(--garis)}
+@media(max-width:600px){.lt{padding:4px 8px;font-size:13px}.ahli dd{gap:8px}#dlg .atas,#dIsi,#dlg .bawahD{padding-inline:16px}#dlg .atas h2{font-size:22px}}
+</style>
+<dialog id="dlg" aria-labelledby="dTajuk"><div class="atas"><div><h2 id="dTajuk"></h2><p id="dOrang"></p><p id="dUnit"></p></div><button id="dTutup" aria-label="Tutup">×</button></div><div id="dIsi" tabindex="0"></div><div class="bawahD"><button class="btn" id="dBuka">Buka unit penuh</button></div></dialog>
 <footer><div class="lebar"><img src="logo-sp.png" alt="Logo Beyond SP"><div>Manual Pengurusan 2027<br>SMK Seri Pagi, 70450 Seremban, Negeri Sembilan<br>Dibangunkan oleh Muhammad Hazziq bin Yahaya, Guru Data</div></div></footer>
 <script src="lib/three.min.js"></script><script src="lib/OrbitControls.js"></script><script src="lib/jspdf.umd.min.js"></script>
-<script src="aset.js?v=6"></script><script src="data.js?v=6"></script><script src="sekolah3d.js?v=6"></script><script src="borang.js?v=6"></script><script src="app.js?v=6"></script>
+<script src="aset.js?v=8"></script><script src="data.js?v=8"></script><script src="sekolah3d.js?v=8"></script><script src="borang.js?v=8"></script><script src="perincian.js?v=8"></script><script src="app.js?v=8"></script>
 </body></html>
