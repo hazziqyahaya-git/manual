@@ -48,7 +48,7 @@ const susun=d=>{
   return P};
 const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const src=k=>k.startsWith('data:')?k:ASET[k];
-window.BORANG={
+window.BORANG={dok:newDoc,
   svg:d=>susun(d).map((p,i)=>`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Pratonton muka surat ${i+1}">`+p.map(o=>o[0]=='t'
     ?`<text x="${o[2]}" y="${o[3]}" font-size="${o[4]}"${o[5]?' font-weight="700"':''}${o[6]=='c'?' text-anchor="middle"':''}>${e(o[1])}</text>`
     :o[0]=='r'?`<rect x="${o[1]}" y="${o[2]}" width="${o[3]}" height="${o[4]}" fill="none" stroke="#000" stroke-width="${o[5]}"/>`

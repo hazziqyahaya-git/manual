@@ -139,7 +139,7 @@ kelas:{
 "1 ORCHID":"Nor Mohamad Azrin bin Nor Ali",
 "1 LILY":"Nur Azrai Fakhira binti Sowi",
 "1 DAISY":"Nuratiqah Ashqilla binti Sahrul Afendi",
-"2 HIBISCUS":"Rohana binti Mat Zin",
+"2 HIBISCUS":"Anizah binti Ahmad",
 "2 BOUGAINVILLEA":"Masitah binti Toyoman",
 "2 LAVENDER":"Nur Amanina binti Pakuradin",
 "2 ALAMANDA":"Fatma Alifah binti Mohd Jaaffar",
@@ -1795,6 +1795,7 @@ unit:[
   ["Enforcement Team", "Mohd Faiz bin Mohd Noor", "", ""],
   ["Enforcement Team", "Nur Azrai Fakhira binti Sowi", "", ""],
   ["Enforcement Team", "Nursyuhada binti Osman", "", ""],
+  ["AJK", "Reza bin Rozain", "", ""],
   ["AJK", "*Semua Kaunselor", "", ""],
   ["AJK", "*Semua Guru", "", ""],
   ["Ketua LPP Pagi", "Mohd Syukri bin Muklas", "", "Pengurusan Lembaga Pemimpin Pelajar (LPP)"],
@@ -1848,7 +1849,7 @@ unit:[
    [2, "menghantar Borang Pemantauan Salah Laku murid sekolah-sekolah Daerah Seremban sebelum atau pada 5hb setiap bulan ke PPD Seremban."],
    [1, "Melaksanakan segala tugas yang diarahkan oleh pengetua dari semasa ke semasa."],
   ]],
-  ["Pengurusan Lembaga Pemimpin Pelajar (Lpp)",[
+  ["Pengurusan Lembaga Pemimpin Pelajar (LPP)",[
    [1, "Menyenarai dan mengemukakan calon pengawas kepada PK HEM."],
    [1, "Mengadakan temuduga calon pengawas percubaan sekolah."],
    [1, "Menyedia dan menerangkan bidang tugas dan jadual tugas pengawas."],
@@ -2203,6 +2204,7 @@ unit:[
   ["Pengambilan & Pemulangan (BOSD)", "Syareza Azreen binti Samad", "Ketua", ""],
   ["Pengambilan & Pemulangan (BOSD)", "Mohd Sharafi bin Noorulazman", "Penolong", ""],
   ["Pengambilan & Pemulangan (BOSD)", "Muhammad Syahimi bin Johan", "", ""],
+  ["AJK", "Zuliawati binti Husain", "", ""],
  ],tugas:[
   ["",[
    [1, "Mengadakan mesyuarat jawatankuasa buku teks dua kali setahun iaitu di awal dan akhir tahun."],
@@ -2427,7 +2429,7 @@ unit:[
   ["Penyelaras Tingkatan 2 (Pagi)", "Mardhiah binti Ghazalli", "", "Tingkatan 2"],
   ["Penyelaras Tingkatan 2 (Petang)", "Sawiyah binti Derani", "", "Tingkatan 2"],
   ["Penyelaras Tingkatan 2 (Petang)", "Asiah binti Abd Kadir", "", "Tingkatan 2"],
-  ["Guru Tingkatan 2 Hibiscus", "Rohana binti Mat Zin", "", "Tingkatan 2"],
+  ["Guru Tingkatan 2 Hibiscus", "Anizah binti Ahmad", "", "Tingkatan 2"],
   ["Guru Tingkatan 2 Bougainvillea", "Masitah binti Toyoman", "", "Tingkatan 2"],
   ["Guru Tingkatan 2 Lavender", "Nur Amanina binti Pakuradin", "", "Tingkatan 2"],
   ["Guru Tingkatan 2 Alamanda", "Fatma Alifah binti Mohd Jaaffar", "", "Tingkatan 2"],
@@ -2454,7 +2456,7 @@ unit:[
   ["Guru Tingkatan 3 Lily", "Wan Hasnizar binti Wan Hassan", "", "Tingkatan 3"],
   ["Guru Tingkatan 3 Daisy", "Nor Ashikin binti Mohd Yusof", "", "Tingkatan 3"],
   ["Penyelaras Tingkatan 4", "Farahdiyana binti Abdul Aziz", "", "Tingkatan 4"],
-  ["Penyelaras Tingkatan 4", "Hazirah binti Mat Nawi @ Ali", "", "Tingkatan 4"],
+  ["Penyelaras Tingkatan 4", "Rohana binti Mat Zin", "", "Tingkatan 4"],
   ["Guru Tingkatan 4 Sains", "Hamihaseliza binti Abdul Razak", "", "Tingkatan 4"],
   ["Guru Tingkatan 4 Akaun", "Norma binti Ahmad", "", "Tingkatan 4"],
   ["Guru Tingkatan 4 GKT", "Hussein Islam bin Abdullah", "", "Tingkatan 4"],
@@ -2466,7 +2468,7 @@ unit:[
   ["Guru Tingkatan 4 PSV 1", "Fadzlon binti Hassan", "", "Tingkatan 4"],
   ["Guru Tingkatan 4 PSV 2", "Siti Mariam binti Abdul Halim", "", "Tingkatan 4"],
   ["Guru Tingkatan 4 PSV 3", "Aimi Nazifa binti Sha'ari", "", "Tingkatan 4"],
-  ["Penyelaras Tingkatan 5", "Anizah binti Ahmad", "", "Tingkatan 5"],
+  ["Penyelaras Tingkatan 5", "Hazirah binti Mat Nawi @ Ali", "", "Tingkatan 5"],
   ["Penyelaras Tingkatan 5", "Nurul Rafizah binti Ahmad", "", "Tingkatan 5"],
   ["Guru Tingkatan 5 Sains", "Wan Hamiah binti Wan Mahmud", "", "Tingkatan 5"],
   ["Guru Tingkatan 5 Akaun", "Noor Faezah binti Noorzan", "", "Tingkatan 5"],
@@ -3371,10 +3373,10 @@ C:{pusat:[8.8,9.6],panjang:16.4,arah:"h",balik:true,aras:{
  "1":[["C13","3 ORCHID","t3",1],["C14","3 ALAMANDA","t3",1],["","STOR ERT","s",1],["","BENGKEL RBT MAKANAN","b",1,"","Bengkel RBT Masakan"],["","STUDIO REKA BENTUK DAN FESYEN","b",2,"","Studio RBT Reka Bentuk dan Fesyen"]],
  "B":[["","KEDAI PHOTOSTAT","k",1],["","BILIK SPBT","k",1,"","Bilik SPBT"],["","STOR PUSAT SPBT","s",1],["","BENGKEL RBT AGROTEK","b",1],["","BENGKEL RBT MEKANIKAL","b",1],["","BENGKEL RBT MEKATRONIK","b",1]]}},
 D:{pusat:[9.8,-2],panjang:14.8,arah:"h",balik:true,aras:{
- "3":[["D1","4 SAINS","t4",1],["D2","4 AKAUN","t4",1],["","STOR MAKMAL KIMIA","s",1],["","MAKMAL SAINS 6","m",1,"","Makmal Sains"],["","MAKMAL SAINS 5","m",1,"","Makmal Sains"]],
+ "3":[["D1","4 SK","t4",1],["D2","4 AKAUN","t4",1],["","STOR MAKMAL KIMIA","s",1],["","MAKMAL SAINS 6","m",1,"","Makmal Sains"],["","MAKMAL SAINS 5","m",1,"","Makmal Sains"]],
  "2":[["D3","4 SASTERA","t4",1,"1 DAISY"],["D4","4 PSV 2","t4",1,"1 RAFFLESIA"],["D5","4 PSV 3","t4",1,"1 LILY"],["","MAKMAL SAINS 4","m",1,"","Makmal Sains"],["","MAKMAL SAINS 3","m",1,"","Makmal Sains"]],
  "1":[["D6","4 TASAWWUR","t4",1,"1 ROSE"],["D7","4 PERNIAGAAN","t4",1,"1 JASMINE"],["D8","4 PSV 1","t4",1,"1 CARNATION"],["","MAKMAL SAINS 2","m",1,"","Makmal Sains"],["","MAKMAL SAINS 1","m",1,"","Makmal Sains"]],
- "B":[["","BILIK PSV","b",1,"","Bilik PSV"],["","STOR SUKAN","s",1,"","Bilik Sumber Sukan"],["D9","4 RGD","t4",1,"1 ORCHID"],["D10","4 SK","t4",1,"1 IXORA"],["","MAKMAL RBGD","m",1,"","Makmal Reka Bentuk Grafik Digital"]]}},
+ "B":[["","BILIK PSV","b",1,"","Bilik PSV"],["","STOR SUKAN","s",1,"","Bilik Sumber Sukan"],["D9","4 RGD","t4",1,"1 ORCHID"],["D10","4 SAINS","t4",1,"1 IXORA"],["","MAKMAL RBGD","m",1,"","Makmal Reka Bentuk Grafik Digital"]]}},
 E:{pusat:[-7.6,-8.8],panjang:15,arah:"h",balik:["3","2","1"],aras:{
  "3":[["","MAKMAL SAINS 01","m",2,"","Makmal Sains"],["","STOR","s",1],["","MAKMAL SAINS 02","m",2,"","Makmal Sains"]],
  "2":[["","MAKMAL BIOLOGI","m",2,"","Makmal Biologi"],["","MAKMAL FIZIK","m",2,"","Makmal Fizik"],["","STOR","s",1]],
